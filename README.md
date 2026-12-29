@@ -3,6 +3,8 @@
 Model files used by a desktop photo-editing app, published here so the app can download them on first use.
 The files are **release attachments**, not part of the git history.
 
+Licences and notices for every file: [LICENSE](LICENSE), [NOTICE](NOTICE) and [LICENSES/](LICENSES).
+
 ## person_maskrcnn_v2_fp16.onnx
 
 Finds every person in a photo and returns one mask per person (used to build a "subject" mask).
@@ -40,7 +42,8 @@ Keep detections with `labels == 1` and, for example, `scores >= 0.5`. The model 
 
 - torchvision's code is BSD-3-Clause. torchvision states that its pre-trained weights "may have their own licenses or terms and conditions derived from the dataset used for training" and that users must decide whether they may use them for their purpose. It does not give the weights a separate licence.
 - COCO: the annotations are licensed CC BY 4.0 (attribution required). The COCO consortium does not own the copyright of the images, which come from Flickr and fall under the Flickr terms of use. Lin et al., "Microsoft COCO: Common Objects in Context", 2014.
-- Not checked: whether the ResNet-50 backbone was initialised from ImageNet-pretrained weights, and whether weights trained on COCO images count as derivative of those images. The second point is an open legal question.
+- The ResNet-50 backbone appears to have been trained from scratch, not initialised from ImageNet: the [recipe for these weights](https://github.com/pytorch/vision/pull/5773) passes no `--weights-backbone`, whose default in [`train.py`](https://github.com/pytorch/vision/blob/main/references/detection/train.py) is `None`. This is inferred from the current script, not stated by torchvision.
+- Not settled: whether weights trained on COCO images count as derivative of those images. This is an open legal question.
 - This repository gives no warranty. If you plan to use the file commercially, read the terms above yourself and ask someone qualified.
 
 ### Limits seen on stage photos

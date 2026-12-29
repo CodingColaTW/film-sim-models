@@ -1,0 +1,20 @@
+Model files attached to this repository's releases, where they come from and what was changed.
+
+selfie_multiclass_256x256.onnx  (release v2)
+  Source:   Google MediaPipe, selfie_multiclass_256x256.tflite
+  Licence:  Apache License 2.0 (LICENSES/Apache-2.0.txt), as stated on the Hugging Face model card
+  Changed:  converted from TensorFlow Lite to ONNX (tools/export_face_models.py)
+
+face_landmarks_478.onnx  (release v2)
+  Source:   Google MediaPipe, face_landmarks_detector.tflite inside face_landmarker.task
+  Licence:  Apache License 2.0 (LICENSES/Apache-2.0.txt), as stated on the Hugging Face model card
+  Changed:  converted from TensorFlow Lite to ONNX (tools/export_face_models.py)
+
+person_maskrcnn_v2_fp16.onnx  (release v1)
+  Source:   torchvision maskrcnn_resnet50_fpn_v2, weights MaskRCNN_ResNet50_FPN_V2_Weights.COCO_V1
+  Licence:  torchvision's code is BSD 3-Clause (LICENSES/torchvision-BSD-3-Clause.txt).  torchvision
+            gives the weights no licence of their own; see "Licences and what is not settled" in
+            README.md before relying on them.
+  Changed:  converted to ONNX, fewer proposals and detections, large weights stored as float16
+            (tools/export_person_model.py)
+  Data:     trained on COCO (Lin et al., "Microsoft COCO: Common Objects in Context", 2014)
